@@ -14,13 +14,14 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3000
-ENV NODE_OPTIONS="--max-old-space-size=192 --optimize-for-size"
 
 COPY package.json ./
 RUN node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));const min={name:p.name,private:true,type:"module",dependencies:{express:p.dependencies.express,"@google/genai":p.dependencies["@google/genai"],dotenv:p.dependencies.dotenv}};fs.writeFileSync("package.json",JSON.stringify(min,null,2));' \
   && npm install --omit=dev --no-audit --no-fund \
   && npm cache clean --force \
   && mkdir -p /app/data
+
+ENV NODE_OPTIONS="--max-old-space-size=192"
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/dist-server ./dist-server

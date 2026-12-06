@@ -8,7 +8,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: NODE_OPTIONS
-        value: --max-old-space-size=192 --optimize-for-size
+        value: --max-old-space-size=192
       - key: GEMINI_API_KEY
         sync: false
       - key: SESSION_SECRET
