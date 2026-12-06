@@ -1,0 +1,6 @@
+{
+  "name": "Rus tili 30 kun",
+  "description": "O'zbek tilida so'zlashuvchilar uchun 0 dan 30 kunlik rus tili kursi: 300 ta so'z, hozirgi zamon, rod qoidalari, SRS takrorlash va AI ustoz.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
